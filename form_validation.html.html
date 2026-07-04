@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Form Validation</title>
+<style>
+  body { font-family: Arial, sans-serif; background: rgb(173, 216, 230); display: flex; justify-content: center; padding: 40px; }
+  .card { background: #fff; padding: 30px 35px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 360px; }
+  h2 { text-align: center; margin-top: 0; color: #333; }
+  label { display: block; margin-top: 14px; font-weight: bold; color: #444; }
+  input { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+  .error { color: #d8000c; font-size: 12px; margin-top: 3px; display: none; }
+  button { margin-top: 22px; width: 100%; padding: 10px; background: #2e7df6; color: #fff; border: none; border-radius: 5px; font-size: 15px; cursor: pointer; }
+  button:hover { background: #1c63d6; }
+  #successMsg { display: none; text-align: center; color: green; font-weight: bold; margin-top: 15px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Registration Form</h2>
+  <p style="text-align:center; margin-top:-10px; color:#777;">by Mohd Zeeshan</p>
+  <p style="text-align:center; margin-top:-8px; color:#777; font-size:13px;">USN: CS25D009</p>
+  <form id="myForm" novalidate>
+    <label for="name">Name</label>
+    <input type="text" id="name">
+    <div class="error" id="nameError">Name cannot be blank</div>
+
+    <label for="email">Email</label>
+    <input type="text" id="email">
+    <div class="error" id="emailError">Email cannot be blank</div>
+
+    <label for="phone">Phone</label>
+    <input type="text" id="phone" placeholder="46xxxxxxxx">
+    <div class="error" id="phoneError">Phone cannot be blank</div>
+
+    <label for="age">Age</label>
+    <input type="text" id="age">
+    <div class="error" id="ageError">Age cannot be blank</div>
+
+    <button type="button" onclick="validateForm()">Submit</button>
+    <div id="successMsg">Form submitted successfully!</div>
+  </form>
+</div>
+
+<script>
+function validateForm() {
+  // Get values
+  var name = document.getElementById("name").value;
+  var email = document.getElementById("email").value;
+  var phone = document.getElementById("phone").value;
+  var age = document.getElementById("age").value;
+
+  // Get error elements
+  var nameError = document.getElementById("nameError");
+  var emailError = document.getElementById("emailError");
+  var phoneError = document.getElementById("phoneError");
+  var ageError = document.getElementById("ageError");
+  var successMsg = document.getElementById("successMsg");
+
+  var isValid = true;
+
+  // Name check
+  if (name === null || name.trim() === "") {
+    nameError.style.display = "block";
+    isValid = false;
+  } else {
+    nameError.style.display = "none";
+  }
+
+  // Email check
+  if (email === null || email.trim() === "") {
+    emailError.style.display = "block";
+    isValid = false;
+  } else if (email.indexOf("@") === -1) {
+    emailError.textContent = "Enter a valid email";
+    emailError.style.display = "block";
+    isValid = false;
+  } else {
+    emailError.style.display = "none";
+  }
+
+  // Phone check
+  if (phone === null || phone.trim() === "") {
+    phoneError.style.display = "block";
+    isValid = false;
+  } else if (isNaN(phone) || phone.trim().length !== 10) {
+    phoneError.textContent = "Enter a valid 10-digit phone number";
+    phoneError.style.display = "block";
+    isValid = false;
+  } else if (phone.trim().substring(0, 2) !== "46") {
+    phoneError.textContent = "Phone number must start with 46";
+    phoneError.style.display = "block";
+    isValid = false;
+  } else {
+    phoneError.style.display = "none";
+  }
+
+  // Age check
+  if (age === null || age.trim() === "") {
+    ageError.style.display = "block";
+    isValid = false;
+  } else if (isNaN(age) || age <= 0) {
+    ageError.textContent = "Enter a valid age";
+    ageError.style.display = "block";
+    isValid = false;
+  } else {
+    ageError.style.display = "none";
+  }
+
+  // Final result
+  if (isValid) {
+    successMsg.style.display = "block";
+  } else {
+    successMsg.style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
